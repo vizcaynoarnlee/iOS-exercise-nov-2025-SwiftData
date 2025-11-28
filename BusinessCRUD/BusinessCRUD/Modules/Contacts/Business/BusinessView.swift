@@ -11,7 +11,6 @@ import SwiftData
 struct BusinessView: View {
     @Query(sort: \Business.name, order: .forward) private var businesses: [Business]
     let viewModel: BusinessListViewModel
-    @State private var showingAddBusinessForm = false
     @State private var editingBusiness: Business?
     @State private var errorMessage: String?
     @State private var showingError = false
@@ -45,17 +44,6 @@ struct BusinessView: View {
                 },
                 onCancel: {
                     editingBusiness = nil
-                }
-            )
-        }
-        .sheet(isPresented: $showingAddBusinessForm) {
-            BusinessFormSheet(
-                mode: .add,
-                onSave: { name, email, tags, categories in
-                    handleBusinessSave(name, email, tags, categories, business: nil)
-                },
-                onCancel: {
-                    showingAddBusinessForm = false
                 }
             )
         }
@@ -101,8 +89,6 @@ struct BusinessView: View {
                     localized: "Failed to create business. Please try again.",
                     comment: "Error message for business creation failure"
                 )
-            } else {
-                showingAddBusinessForm = false
             }
         }
         
